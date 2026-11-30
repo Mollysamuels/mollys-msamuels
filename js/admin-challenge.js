@@ -77,7 +77,6 @@
     imgBox($("imgBoxes"), "hero_image_url", "Main banner photo (top of the landing page)");
     imgBox($("imgBoxes"), "popup_image_url", "Pop-up photo: the bride");
     imgBox($("imgBoxes"), "popup_image2_url", "Pop-up photo: the groom (optional)");
-    imgBox($("imgBoxes"), "vote_popup_image_url", "Voting pop-up photo (shown only on the voting days, replaces the photos above)");
     imgBox($("thumbBox"), "founder_thumb_url", "Founder video thumbnail");
     loadMsg(); prevVideo();
   }
@@ -131,7 +130,7 @@
   function prevPop() {
     var p = $("mPhase").value || "coming", d = C.DEFAULT_TEXTS[p];
     var t = { title: $("mTitle").value.trim() || d.title, text: $("mBody").value.trim() || d.text, button: $("mBtn").value.trim() || d.button };
-    var s2 = Object.assign({}, S), img = C.safeImg(p === "voting" && S.vote_popup_image_url ? S.vote_popup_image_url : S.popup_image_url);
+    var s2 = Object.assign({}, S), img = C.safeImg(S.popup_image_url);
     $("popPrev").innerHTML = '<p style="margin:0 0 8px;color:#777">Preview of the pop-up for this stage' + (img ? "" : " (no pop-up photo yet, so the pop-up is hidden on the site)") + ':</p><div class="mock"><div class="i" style="' + (img ? "background-image:url('" + e(img) + "')" : "") + '"></div><div class="t"><b>' + e(C.fill(t.title, s2)) + "</b>" + e(C.fill(t.text, s2)) + '<br><span class="b">' + e(C.fill(t.button, s2)) + "</span></div></div>";
   }
 
