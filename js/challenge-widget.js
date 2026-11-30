@@ -62,15 +62,18 @@
 
   function schedulePopup(s, phase, t) {
     var C = window.MSChallenge;
-    var img1 = C.safeImg(s.popup_image_url), img2 = C.safeImg(s.popup_image2_url);
+    var img1 = C.safeImg(s.popup_image_url), img2 = C.safeImg(s.popup_image2_url), alt1 = "A bride in a luxury wedding gown";
+    // During voting, a photo uploaded for the voting pop-up replaces the bride/groom photos (if none is uploaded, the usual photos stay).
+    var vimg = phase === "voting" ? C.safeImg(s.vote_popup_image_url) : "";
+    if (vimg) { img1 = vimg; img2 = ""; alt1 = "Vote for your favourite couple"; }
     if (!img1) return; // no real campaign photo uploaded yet: stay quiet rather than show a placeholder
     var KEY = "ms_ch_popup_closed_v1";
     try { if (sessionStorage.getItem(KEY) === phase) return; } catch (e) {}
-    setTimeout(function () { show(img1, img2, t, phase, KEY); }, 5000);
+    setTimeout(function () { show(img1, img2, t, phase, KEY, alt1); }, 5000);
   }
 
   var lastFocus = null;
-  function show(img1, img2, t, phase, KEY) {
+  function show(img1, img2, t, phase, KEY, alt1) {
     if (document.getElementById("msChPop")) return;
     if (/^(cart|checkout|payment|order)/.test(location.pathname.split("/").pop())) return;
     var C = window.MSChallenge, e = C.esc;
@@ -79,7 +82,7 @@
     d.id = "msChPop"; d.setAttribute("role", "dialog"); d.setAttribute("aria-modal", "true"); d.setAttribute("aria-labelledby", "msChT");
     d.innerHTML =
       '<div class="box"><button type="button" class="x" aria-label="Close this message">&times;</button>' +
-      '<div class="imgs' + (img2 ? " two" : "") + '"><img src="' + e(img1) + '" alt="A bride in a luxury wedding gown" decoding="async">' + (img2 ? '<img src="' + e(img2) + '" alt="A groom in a premium suit" decoding="async">' : "") + "</div>" +
+      '<div class="imgs' + (img2 ? " two" : "") + '"><img src="' + e(img1) + '" alt="' + e(alt1 || "A bride in a luxury wedding gown") + '" decoding="async">' + (img2 ? '<img src="' + e(img2) + '" alt="A groom in a premium suit" decoding="async">' : "") + "</div>" +
       '<div class="info"><div class="brand"><i></i>Mollys &times; M. Samuels</div><h2 id="msChT">' + e(t.title) + "</h2><p>" + e(t.text) + '</p>' +
       '<a class="go" href="' + e(t.href) + '">' + e(t.button) + '</a><button type="button" class="later">Maybe later</button></div></div>';
     document.body.appendChild(d);

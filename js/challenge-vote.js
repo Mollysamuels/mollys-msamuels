@@ -24,12 +24,15 @@
   function paintCounts() {
     var ids = Object.keys(tally); if (!counting || !ids.length) return;
     var sorted = ids.map(function (k) { return tally[k]; }).sort(function (a, b) { return b - a; });
+    var total = ids.reduce(function (a, k) { return a + (tally[k] || 0); }, 0);
     document.querySelectorAll(".ch-bride[data-id]").forEach(function (card) {
       var id = card.getAttribute("data-id"), n = tally[id]; if (n == null) return;
       var box = card.querySelector(".ch-live"); if (!box) return;
       var rank = sorted.indexOf(n) + 1, top = sorted[0] > 0 && n === sorted[0];
+      var pct = total > 0 ? Math.round(n / total * 1000) / 10 : 0;
       box.hidden = false;
-      box.innerHTML = '<b class="ch-live-n">' + Number(n).toLocaleString("en-GB") + "</b><span>" + (n === 1 ? "vote" : "votes") + "</span>" + (sorted[0] > 0 ? '<i class="ch-rank' + (top ? " top" : "") + '">' + (top ? "Leading" : "Rank " + rank) + "</i>" : "");
+      box.innerHTML = '<b class="ch-live-n">' + pct.toFixed(1) + "%</b><span>" + Number(n).toLocaleString("en-GB") + " " + (n === 1 ? "vote" : "votes") + "</span>" + (sorted[0] > 0 ? '<i class="ch-rank' + (top ? " top" : "") + '">' + (top ? "Leading" : "Rank " + rank) + "</i>" : "") +
+        '<div class="ch-pbar" role="img" aria-label="' + pct.toFixed(1) + ' percent of all votes"><i style="width:' + Math.min(100, pct) + '%"></i></div>';
     });
   }
   function loadTally() {

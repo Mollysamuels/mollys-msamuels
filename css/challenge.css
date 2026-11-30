@@ -105,6 +105,7 @@
 .ch-city{font-size:.88rem;color:#7a6a3a;margin:-4px 0 8px;font-weight:600}
 .ch-live{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:6px 0 12px;padding:10px 14px;background:#0b0b0b;color:#fff;border-radius:12px}
 .ch-live[hidden]{display:none}
+.ch-pbar{flex:0 0 100%;height:8px;border-radius:8px;background:rgba(255,255,255,.14);overflow:hidden;margin-top:8px}.ch-pbar i{display:block;height:100%;background:var(--g);border-radius:8px;transition:width .6s ease}
 .ch-live-n{font:600 1.7rem/1 'Fraunces',Georgia,serif;color:var(--g);transition:transform .25s}.ch-live span{font-size:.9rem;color:#e8e2c8}
 .ch-rank{margin-left:auto;font-style:normal;font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border:1px solid rgba(244,217,0,.55);color:var(--g);border-radius:999px;padding:3px 10px}.ch-rank.top{background:var(--g);color:#000;border-color:var(--g)}
 .ch-vote{display:block;width:100%;background:var(--g);color:#000;border:2px solid var(--g);border-radius:999px;padding:14px 18px;font:700 15px 'Work Sans',Arial,sans-serif;letter-spacing:.03em;cursor:pointer;margin:6px 0 10px;transition:background .2s}
@@ -126,7 +127,7 @@
 .chvm-or{display:flex;align-items:center;gap:12px;margin:12px 0;color:#bdb79b;font-size:.8rem}.chvm-or::before,.chvm-or::after{content:"";flex:1;height:1px;background:rgba(244,217,0,.3)}
 .chvm-link{background:none;border:0;color:#F4D900;text-decoration:underline;cursor:pointer;font:500 .85rem 'Work Sans',Arial,sans-serif;padding:0}.chvm-link:disabled{color:#8d886f;cursor:default;text-decoration:none}
 .chvm-box button:focus-visible,.chvm-box input:focus-visible,.chvm-box a:focus-visible{outline:3px solid #fff;outline-offset:2px}
-@media (prefers-reduced-motion:reduce){.ch-live-n{transition:none}}
+@media (prefers-reduced-motion:reduce){.ch-live-n,.ch-pbar i{transition:none}}
 
 /* ---------- application form (same pop-up look as voting) ---------- */
 .chvm-wide{width:min(640px,100%)}

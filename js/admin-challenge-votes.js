@@ -74,9 +74,10 @@
     var per = stats.per || [], max = Math.max.apply(null, per.map(function (p) { return p.website + p.social; }).concat([1]));
     if (!per.length) { $("resRows").innerHTML = '<tr><td colspan="7" style="text-align:center;padding:20px;color:var(--ink-soft)">No couples yet.</td></tr>'; return; }
     var top = Math.max.apply(null, per.map(function (p) { return p.website + p.social; }));
+    var grand = per.reduce(function (a, p) { return a + p.website + p.social; }, 0);
     $("resRows").innerHTML = per.map(function (p) {
       var t = p.website + p.social;
-      return "<tr><td>" + e(p.number) + "</td><td><b>" + e(p.name) + "</b>" + (t > 0 && t === top ? ' <span class="ch-pill a">Leading</span>' : "") + "</td><td>" + num(p.website) + (p.voided ? ' <small style="color:#9b1c1c">(' + p.voided + " removed)</small>" : "") + "</td><td>" + num(p.social) + "</td><td><b>" + num(t) + '</b></td><td><div class="ch-bar"><i style="width:' + Math.round(t / max * 100) + '%"></i></div></td><td>' + (p.social_pending ? '<span class="ch-pill p">' + num(p.social_pending) + " pending</span>" : "&ndash;") + "</td></tr>";
+      return "<tr><td>" + e(p.number) + "</td><td><b>" + e(p.name) + "</b>" + (t > 0 && t === top ? ' <span class="ch-pill a">Leading</span>' : "") + "</td><td>" + num(p.website) + (p.voided ? ' <small style="color:#9b1c1c">(' + p.voided + " removed)</small>" : "") + "</td><td>" + num(p.social) + "</td><td><b>" + num(t) + '</b> <small style="color:var(--ink-soft)">' + (grand > 0 ? (Math.round(t / grand * 1000) / 10).toFixed(1) : "0.0") + '%</small></td><td><div class="ch-bar"><i style="width:' + Math.round(t / max * 100) + '%"></i></div></td><td>' + (p.social_pending ? '<span class="ch-pill p">' + num(p.social_pending) + " pending</span>" : "&ndash;") + "</td></tr>";
     }).join("");
     var all = per.reduce(function (a, p) { return a + p.website + p.social; }, 0), pr = stats.providers || {};
     $("resSum").textContent = "Total votes: " + num(all) + ". Website voters: " + num(stats.voters) + " (Google " + num(pr.google) + ", email code " + num(pr.email) + "). Agreed to receive offers: " + num(stats.optin) + ".";
